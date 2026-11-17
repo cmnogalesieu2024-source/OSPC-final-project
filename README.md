@@ -104,9 +104,19 @@ one core. Measure it first: time 1,000,000 paths and scale linearly. Many paths
 hit a threshold early and stop, so the time per path depends on the parameters.
 Measured on the cluster (job 31975, real GOOGL parameters): 10.3 s per million
 paths with +20%/-10%; the +30%/-20% thresholds make paths about 2.1 times longer,
-so about 21.5 s per million. The default of 32,000,000 paths gives a baseline of
-about 11.5 minutes. The GIL threads job gets no speedup, so run it with `REPS=3`
-to stay inside the 8-hour limit.
+so about 21.5 s per million. A second calibration on a busy node (job 32127,
+node load about 430) measured 37.5 s per million, so the default of 32,000,000
+paths gives a baseline of 11.5 to 20 minutes, above the 10-minute minimum either
+way. The GIL threads job gets no speedup, so one job with all 7 worker counts and
+5 repetitions could take about 12 hours, over the 8-hour limit. Keep `REPS=5`
+(the brief requires at least five repetitions) and split it into four jobs:
+
+````bash
+WORKERS="1 2"   sbatch jobs/strong_scaling.sbatch gil threads
+WORKERS="4 8"   sbatch jobs/strong_scaling.sbatch gil threads
+WORKERS="16 32" sbatch jobs/strong_scaling.sbatch gil threads
+WORKERS="64"    sbatch jobs/strong_scaling.sbatch gil threads
+```
 
 ### Running one version by hand
 
