@@ -111,7 +111,7 @@ way. The GIL threads job gets no speedup, so one job with all 7 worker counts an
 5 repetitions could take about 12 hours, over the 8-hour limit. Keep `REPS=5`
 (the brief requires at least five repetitions) and split it into four jobs:
 
-````bash
+```bash
 WORKERS="1 2"   sbatch jobs/strong_scaling.sbatch gil threads
 WORKERS="4 8"   sbatch jobs/strong_scaling.sbatch gil threads
 WORKERS="16 32" sbatch jobs/strong_scaling.sbatch gil threads
