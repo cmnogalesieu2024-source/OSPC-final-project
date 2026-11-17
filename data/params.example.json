@@ -1,0 +1,8 @@
+{
+  "mu": 0.0008,
+  "sigma": 0.019,
+  "up": 0.2,
+  "down": 0.1,
+  "n_days": 252,
+  "terminal": false
+}
