@@ -56,8 +56,8 @@ def test_known_answer_terminal(version):
 
 
 def test_zero_volatility_by_hand():
-    # drift alone: +0.1% a day crosses +20% (log 1.2 = 0.182) on day 183
-    up = Params(mu=0.001, sigma=0.0)
+    # drift alone: +0.15% a day crosses +30% (log 1.3 = 0.262) on day 175
+    up = Params(mu=0.0015, sigma=0.0)
     flat = Params(mu=0.0, sigma=0.0)
     tasks = make_tasks(100, 10, SEED)
     assert sequential.run(up, tasks)[0] == 100

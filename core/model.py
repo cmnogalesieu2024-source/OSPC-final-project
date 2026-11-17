@@ -17,8 +17,8 @@ import json
 class Params:
     mu: float           # mean daily log return
     sigma: float        # standard deviation of daily log returns
-    up: float = 0.20    # upper threshold: +20%
-    down: float = 0.10  # lower threshold: -10%
+    up: float = 0.30    # upper threshold: +30%
+    down: float = 0.20  # lower threshold: -20%
     n_days: int = 252   # trading days in one year
     terminal: bool = False  # True: check only the end-of-year price
 

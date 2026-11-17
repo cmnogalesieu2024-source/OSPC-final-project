@@ -13,7 +13,7 @@
 #   PATHS=... to override the size (set after calibrating the baseline)
 source jobs/common.sh
 PY=$(pick_python "$1"); VERSION=$2
-PATHS=${PATHS:-36000000}; REPS=${REPS:-5}
+PATHS=${PATHS:-32000000}; REPS=${REPS:-5}
 for w in ${WORKERS:-1 2 4 8 16 32 64}; do
     $PY run.py --version "$VERSION" --workers "$w" --paths "$PATHS" \
         --reps "$REPS" --out results/strong_scaling.csv
