@@ -6,8 +6,15 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-command -v uv >/dev/null || pip install --user uv
-export PATH="$HOME/.local/bin:$PATH"
+# Install uv into its own small venv: the system Python on the cluster is
+# "externally managed" (PEP 668), so a plain `pip install --user` is refused.
+if ! command -v uv >/dev/null; then
+    if [ ! -x "$HOME/.uv-venv/bin/uv" ]; then
+        python3 -m venv "$HOME/.uv-venv"
+        "$HOME/.uv-venv/bin/pip" install --quiet uv
+    fi
+    export PATH="$HOME/.uv-venv/bin:$PATH"
+fi
 
 uv python install 3.14 3.14t
 # Name the GIL build explicitly: plain "3.14" may pick the free-threaded one
