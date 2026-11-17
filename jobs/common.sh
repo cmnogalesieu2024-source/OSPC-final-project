@@ -9,4 +9,6 @@ pick_python() {  # gil | ft
         *)   echo "unknown interpreter '$1' (use gil or ft)" >&2; exit 1 ;;
     esac
 }
-echo "job $SLURM_JOB_ID on $(hostname), $(nproc) CPUs, load $(cut -d' ' -f1 /proc/loadavg)"
+# nproc obeys OMP_NUM_THREADS, so ask it without that variable
+echo "job $SLURM_JOB_ID on $(hostname), $(env -u OMP_NUM_THREADS nproc) CPUs" \
+     "(Slurm gave ${SLURM_CPUS_PER_TASK:-?}), load $(cut -d' ' -f1 /proc/loadavg)"
