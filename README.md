@@ -133,11 +133,11 @@ probability, node, slurm_job_id, load_1min and date.
 
 ```bash
 .venv-gil/bin/python analysis/fit_model.py results/strong_scaling.csv \
-    --fit-upto 4 --save results/predictions.csv
+    --fit-upto 8 --save results/predictions.csv
 ```
 
 It fits `time = serial + parallel / workers + overhead × workers` to the runs
-with 1, 2 and 4 workers, predicts the rest, and prints speedup, efficiency and
+with 1, 2, 4 and 8 workers, predicts the rest, and prints speedup, efficiency and
 the Karp-Flatt serial fraction next to the measured times. Commit the
 predictions **before** the large runs finish.
 
