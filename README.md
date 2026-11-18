@@ -164,6 +164,16 @@ directly), weak scaling, and strong_summary.csv / weak_summary.csv with the
 median, min, max and quartiles of every configuration. Speedup is measured
 against the sequential run of the same Python when it exists.
 
+The cost of the answer, for the business slide:
+
+    .venv-gil/bin/python analysis/cost_chart.py
+
+It reads results/strong_scaling.csv and writes to results/plots/: cost_chart.png
+(time to answer against core-hours, one line per version, labelled by number of
+workers), time_saved.png (minutes saved against workers) and cost_summary.csv
+(time to answer, time saved, speedup, core-hours, core-hours billed for the 64
+reserved CPUs, and core-hours per hour saved).
+
 ## How we know the results are correct
 
 - The paths are split into a fixed number of chunks, and each chunk gets its
@@ -209,4 +219,4 @@ Each member records their own use:
 | Hiroyuki Sen | Claude (claude.ai) | Checking the repository against the assignment brief; step-by-step guidance for the cluster setup, the quick test, the calibration job and the GIL-threads strong scaling jobs; the README calibration text in Section 4 (marked there). Hiroyuki ran every command and job on the cluster and checked the results against the job outputs. |
 | Eva Gomez | | To be completed |
 | Manuel Abello | | To be completed |
-| Ismail Benabdallah | | To be completed |
+| Ismail Benabdallah | Claude (Anthropic, Cowork with Claude in Chrome) | Planning his tasks from the assignment brief and the team plan; analysis/cost_chart.py (marked in the file); the weak-scaling job commands. Ismail runs every job on the cluster himself and checks the outputs against the CSVs. |
