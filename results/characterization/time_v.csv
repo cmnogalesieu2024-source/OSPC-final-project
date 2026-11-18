@@ -1,0 +1,2 @@
+version,python,gil_enabled,workers,paths,chunks,rep,startup_s,compute_s,hits,probability,node,slurm_job_id,load_1min,date
+sequential,3.14.10,True,1,1000000,1000,1,0.000000,24.625157,790736,0.790736,julia,32278,447.94,2026-11-18T12:48:25
