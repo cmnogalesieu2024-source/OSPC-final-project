@@ -24,3 +24,6 @@ for v in .venv-gil .venv-ft; do
     uv pip install --python "$v/bin/python" -r requirements.txt
     "$v/bin/python" -c "import sys, numpy; print('$v', sys.version.split()[0], 'GIL enabled:', sys._is_gil_enabled(), 'numpy', numpy.__version__)"
 done
+# matplotlib for analysis/plots.py (GIL environment only: plots are made once,
+# after the runs, and need no free-threaded build)
+uv pip install --python .venv-gil/bin/python matplotlib

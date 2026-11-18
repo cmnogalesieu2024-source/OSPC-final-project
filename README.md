@@ -153,6 +153,17 @@ with 1, 2, 4 and 8 workers, predicts the rest, and prints speedup, efficiency an
 the Karp-Flatt serial fraction next to the measured times. Commit the
 predictions **before** the large runs finish.
 
+Then make every plot and summary table of the report from the CSVs:
+
+    .venv-gil/bin/python analysis/plots.py
+
+It reads results/strong_scaling.csv and results/weak_scaling.csv (a missing
+file is skipped) and writes to results/plots/: compute time, speedup and
+efficiency against workers, the time to start the workers (overhead measured
+directly), weak scaling, and strong_summary.csv / weak_summary.csv with the
+median, min, max and quartiles of every configuration. Speedup is measured
+against the sequential run of the same Python when it exists.
+
 ## How we know the results are correct
 
 - The paths are split into a fixed number of chunks, and each chunk gets its
