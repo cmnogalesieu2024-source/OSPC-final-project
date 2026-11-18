@@ -165,14 +165,14 @@ predictions **before** the large runs finish.
 
 ## Team
 
-| Person | Role |
-| --- | --- |
-| 1 | Lead developer A: baseline, shared modules, threads |
-| 2 | Lead developer B: processes, NumPy, free-threaded environment |
-| 3 | Tests, then cluster runs and README checks |
-| 4 | Profiling, performance model, plots |
-| 5 | Characterization jobs, report |
-| 6 | Technique experiments, cost chart, slides, teaching |
+| Person | Name | Role |
+| --- | --- | --- |
+| 1 | Clara Nogales | Lead developer A: baseline, shared modules, threads |
+| 2 | Angelo Pascarella | Lead developer B: processes, NumPy, free-threaded environment |
+| 3 | Hiroyuki Sen | Tests, then cluster runs and README checks |
+| 4 | Eva Gomez | Profiling, performance model, plots |
+| 5 | Manuel Abello | Characterization jobs, report |
+| 6 | Ismail Benabdallah | Technique experiments, cost chart, slides, teaching |
 
 ## Use of generative AI
 
