@@ -93,6 +93,7 @@ sbatch jobs/strong_scaling.sbatch ft  threads
 sbatch jobs/strong_scaling.sbatch gil processes
 sbatch jobs/strong_scaling.sbatch gil numpy_vec
 sbatch jobs/weak_scaling.sbatch   ft  threads     # and the other versions
+sbatch -w haskell jobs/chunk_size.sbatch           # 32/100/1000/10000 chunks, 32 workers
 ```
 
 Strong scaling uses 1, 2, 4, 8, 16, 32 and 64 workers on 64 CPUs (32 physical
@@ -215,7 +216,7 @@ Each member records their own use:
 | Member | Tool | Used for |
 | --- | --- | --- |
 | Clara Nogales | Claude Code | To be completed by Clara (initial skeleton in core/, versions/, tests/, jobs/; commits 5f848b8 and 2ddf9e1, author "Claude") |
-| Angelo Pascarella | | To be completed |
+| Angelo Pascarella | Claude (Anthropic) | Checking the repository against the assignment brief; jobs/chunk_size.sbatch and analysis/chunk_size.py (marked in the files); the draft of report/parallel_design.md (marked there); the commands for the strong-scaling jobs. Angelo runs every job on the cluster himself and checks the outputs against the CSVs. |
 | Hiroyuki Sen | Claude | Checking the repository against the assignment brief. the calibration job and the GIL-threads strong scaling jobs. the README calibration text in Section 4 (marked there). Hiro ran every command and job on the cluster and checked the results against the job outputs. |Checking the repository against the assignment brief: analysis/fit_model.py fix (GIL/no-GIL labels, fit on 1–8 workers, Amdahl serial fraction) and analysis/plots.py (both marked in the file), the matplotlib line in jobs/setup_env.sh and the README paragraph on plots.py.
 | Eva Gomez |Claude|Checking the repository against the assignment brief; analysis/fit_model.py fix (GIL/no-GIL labels, fit on 1–8 workers, Amdahl serial fraction) and analysis/plots.py (both marked in the file); the matplotlib line in jobs/setup_env.sh and the README paragraph on plots.py (marked there).
 | Manuel Abello | ChatGPT (OpenAI,GPT-6) | guidance for setting up the Python environments with and without the GIL; running correctness tests; executing CPU characterization jobs on the HPC cluster using Slurm; interpreting execution time, CPU utilization, memory usage and profiling results; and troubleshooting Git and GitHub operations. |
