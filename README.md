@@ -32,8 +32,8 @@ analysis/           model fit, plots, cost chart (every table and plot of the re
 scripts/get_data.py downloads prices and estimates mu and sigma
 data/               googl.csv and params.json (committed, small)
 results/            raw CSVs from the cluster, one row per run; plots/ and summaries
-report/             the project report (Markdown source and PDF)
-slides/             the presentation (outline and final deck)
+report/             the project report (PDF)
+slides/             the presentation slides
 ```
 
 ## 1. Set up (once, on the cluster)
