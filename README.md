@@ -28,11 +28,12 @@ core/chunks.py      splits paths into chunks, one random stream per chunk
 versions/           sequential, threads, processes, numpy_vec
 tests/              automated checks: every version vs the baseline
 jobs/               environment setup and Slurm job scripts
-analysis/           performance model fit (predict, then measure)
+analysis/           model fit, plots, cost chart (every table and plot of the report)
 scripts/get_data.py downloads prices and estimates mu and sigma
 data/               googl.csv and params.json (committed, small)
-results/            raw CSVs from the cluster, one row per run
-report/  slides/
+results/            raw CSVs from the cluster, one row per run; plots/ and summaries
+report/             the project report (Markdown source and PDF)
+slides/             the presentation (outline and final deck)
 ```
 
 ## 1. Set up (once, on the cluster)
@@ -92,7 +93,15 @@ sbatch jobs/strong_scaling.sbatch gil threads
 sbatch jobs/strong_scaling.sbatch ft  threads
 sbatch jobs/strong_scaling.sbatch gil processes
 sbatch jobs/strong_scaling.sbatch gil numpy_vec
-sbatch jobs/weak_scaling.sbatch   ft  threads     # and the other versions
+```
+
+Weak scaling (2,000,000 paths per worker, 1 to 32 workers, 5 repetitions):
+
+```bash
+sbatch jobs/weak_scaling.sbatch ft  threads
+sbatch jobs/weak_scaling.sbatch gil processes
+sbatch jobs/weak_scaling.sbatch gil numpy_vec
+sbatch jobs/weak_scaling.sbatch gil threads      # about 4 hours: time grows with the workers
 ```
 
 Strong scaling uses 1, 2, 4, 8, 16, 32 and 64 workers on 64 CPUs (32 physical
@@ -173,6 +182,48 @@ It reads results/strong_scaling.csv and writes to results/plots/: cost_chart.png
 workers), time_saved.png (minutes saved against workers) and cost_summary.csv
 (time to answer, time saved, speedup, core-hours, core-hours billed for the 64
 reserved CPUs, and core-hours per hour saved).
+
+## 6. Results
+
+All runs are on the cluster: 32,000,000 paths, 1,000 chunks, 64-CPU nodes
+(32 physical cores x 2 hardware threads), median of 5 repetitions (8 for GIL
+threads). Raw rows: `results/strong_scaling.csv`; every number below is in
+`results/plots/strong_summary.csv`, `results/predictions.csv` and
+`results/plots/cost_summary.csv`.
+
+**Answer:** 25,312,315 of 32,000,000 paths touch +30% or -20% during 2027, so
+the probability is **79.1%**. Every pure-Python version and worker count gives
+exactly this count; NumPy gives 25,312,188 (0.4 standard errors away).
+
+Median compute time in seconds (speedup against the sequential run of the same
+Python: 778 s on 3.14, 942 s on 3.14t):
+
+| Workers | Threads 3.14 (GIL) | Threads 3.14t (no GIL) | Processes 3.14 | NumPy 3.14 |
+| --- | --- | --- | --- | --- |
+| 1 | 788 (0.99x) | 951 (0.99x) | 706 (1.10x) | 77.2 (10.1x) |
+| 2 | 810 (0.96x) | 500 (1.88x) | 352 (2.21x) | 38.8 (20.1x) |
+| 4 | 730 (1.07x) | 258 (3.64x) | 177 (4.39x) | 19.2 (40.5x) |
+| 8 | 719 (1.08x) | 175 (5.37x) | 93.1 (8.36x) | 10.1 (76.8x) |
+| 16 | 721 (1.08x) | 114 (8.25x) | 47.1 (16.5x) | 4.98 (156x) |
+| 32 | 720 (1.08x) | 150 (6.26x) | 24.0 (32.4x) | 2.57 (303x) |
+| 64 | 721 (1.08x) | 208 (4.53x) | 19.1 (40.9x) | 1.66 (469x) |
+
+- **GIL threads** never speed up: one thread runs Python bytecode at a time.
+- **Free-threaded threads** (our technique) reach 8.2x at 16 workers, then get
+  slower. The model fitted on 1-8 workers predicted this turn (best near 13).
+- **Processes** scale almost perfectly to the 32 physical cores; hardware
+  threads add 26% more at 64.
+- **NumPy** is 10x faster on one core and fastest overall.
+- 3.14t is about 21% slower than 3.14 on a single thread.
+
+Caveat: sequential and 3.14t-thread runs ran on node julia (heavily loaded for
+1-8 workers), the others on node haskell, so cross-node speedups carry about
+10% uncertainty. Weak scaling was run on 11 Dec 2026, after the 30 Nov
+experiment deadline; see the report.
+
+Plots: `results/plots/strong_time.png`, `strong_speedup.png`,
+`strong_efficiency.png`, `startup_overhead.png`, `cost_chart.png`,
+`time_saved.png` and, once the weak-scaling jobs finish, `weak_scaling.png`.
 
 ## How we know the results are correct
 
