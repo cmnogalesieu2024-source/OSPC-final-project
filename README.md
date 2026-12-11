@@ -265,7 +265,7 @@ Each member records their own use:
 
 | Member | Tool | Used for |
 | --- | --- | --- |
-| Clara Nogales | Claude Code | To be completed by Clara (initial skeleton in core/, versions/, tests/, jobs/; commits 5f848b8 and 2ddf9e1, author "Claude") |
+| Clara Nogales | Claude Code | Claude wrote the repository README and the initial code (core/, versions/, run.py/, the tests and the Slurm job script). It also merged the cluster results and helped me with the merge pull requests. Claude walked me through Monte Carlo, project direction and helped me understand using git and clusters. |
 | Angelo Pascarella | | To be completed |
 | Hiroyuki Sen | Claude | Checking the repository against the assignment brief. the calibration job and the GIL-threads strong scaling jobs. the README calibration text in Section 4 (marked there). Hiro ran every command and job on the cluster and checked the results against the job outputs. |Checking the repository against the assignment brief: analysis/fit_model.py fix (GIL/no-GIL labels, fit on 1–8 workers, Amdahl serial fraction) and analysis/plots.py (both marked in the file), the matplotlib line in jobs/setup_env.sh and the README paragraph on plots.py.
 | Eva Gomez |Claude|Checking the repository against the assignment brief; analysis/fit_model.py fix (GIL/no-GIL labels, fit on 1–8 workers, Amdahl serial fraction) and analysis/plots.py (both marked in the file); the matplotlib line in jobs/setup_env.sh and the README paragraph on plots.py (marked there).
