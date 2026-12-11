@@ -1,0 +1,3 @@
+version,python,gil_enabled,workers,paths,chunks,rep,startup_s,compute_s,hits,probability,node,slurm_job_id,load_1min,date
+sequential,3.14.10,True,1,1000000,1000,1,0.000000,10.331669,987613,0.987613,haskell,31975,2.30,2026-11-17T18:39:54
+sequential,3.14.10,False,1,1000000,1000,1,0.000000,11.777799,987613,0.987613,haskell,31975,2.45,2026-11-17T18:40:06
