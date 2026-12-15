@@ -1,0 +1,11 @@
+job 46721 on haskell, 8 CPUs (Slurm gave 8), load 66.21
+............                                           [100%]
+12 passed in 2.69s
+sequential workers=1 rep=1 compute=1.14s startup=0.000s p=0.7867 (setup 0.01s)
+threads workers=4 rep=1 compute=1.20s startup=0.001s p=0.7867 (setup 0.02s)
+............                                           [100%]
+12 passed in 2.73s
+sequential workers=1 rep=1 compute=1.30s startup=0.000s p=0.7867 (setup 0.01s)
+threads workers=4 rep=1 compute=0.50s startup=0.001s p=0.7867 (setup 0.02s)
+processes workers=4 rep=1 compute=0.40s startup=0.151s p=0.7867 (setup 0.03s)
+numpy_vec workers=4 rep=1 compute=0.46s startup=0.128s p=0.7911 (setup 0.02s)
