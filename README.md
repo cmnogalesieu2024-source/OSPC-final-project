@@ -291,6 +291,10 @@ Plots: `results/plots/strong_time.png`, `strong_speedup.png`,
 | 5 | Manuel Abello | Characterization jobs, report |
 | 6 | Ismail Benabdallah | Technique experiments, cost chart, slides, teaching |
 
+### Commit identities
+
+Commits under the GitHub account **ramongutierrezb1** are Clara Nogales's work. She made them from her partner's laptop, which was signed in to his GitHub and Claude Code accounts; he did not work on the project. Commits authored by **Claude <noreply@anthropic.com>** were made by Claude Code in Clara's sessions, as described in the AI acknowledgement below. Both are mapped in `.mailmap`, so `git shortlog -sne` shows each member's real name and IE e-mail.
+
 ## Use of generative AI
 
 We acknowledge our use of generative AI following the course AI policy:
