@@ -291,9 +291,6 @@ Plots: `results/plots/strong_time.png`, `strong_speedup.png`,
 | 5 | Manuel Abello | Characterization jobs, report |
 | 6 | Ismail Benabdallah | Technique experiments, cost chart, slides, teaching |
 
-### Commit identities
-
-Commits under the GitHub account **ramongutierrezb1** are Clara Nogales's work. She made them from her partner's laptop, which was signed in to his GitHub and Claude Code accounts; he did not work on the project. Commits authored by **Claude <noreply@anthropic.com>** were made by Claude Code in Clara's sessions, as described in the AI acknowledgement below. Both are mapped in `.mailmap`, so `git shortlog -sne` shows each member's real name and IE e-mail.
 
 ## Use of generative AI
 
@@ -318,3 +315,7 @@ Each member records their own use:
 | Eva Gomez |Claude|Checking the repository against the assignment brief; analysis/fit_model.py fix (GIL/no-GIL labels, fit on 1–8 workers, Amdahl serial fraction) and analysis/plots.py (both marked in the file); the matplotlib line in jobs/setup_env.sh and guidance with the README paragraph on plots.py (marked there), also the first draft of report/scaling.md (marked there). I ran both scripts on the cluster and checked the outputs against the results CSVs. |
 | Manuel Abello | ChatGPT (OpenAI,GPT-6) | guidance for setting up the Python environments with and without the GIL; running correctness tests; executing CPU characterization jobs on the HPC cluster using Slurm; interpreting execution time, CPU utilization, memory usage and profiling results; and troubleshooting Git and GitHub operations. |
 | Ismail Benabdallah | Claude (Anthropic, Cowork with Claude in Chrome) | Planning his tasks from the assignment brief and the team plan; analysis/cost_chart.py (marked in the file); the weak-scaling job commands. Ismail runs every job on the cluster himself and checks the outputs against the CSVs. |
+
+### Commit identities
+
+Commits under the GitHub account **ramongutierrezb1** are Clara Nogales's work. She made them from her partner's laptop, which was signed in to his GitHub and Claude Code accounts; he did not work on the project. Commits authored by **Claude <noreply@anthropic.com>** were made by Claude Code in Clara's sessions, as described in the AI acknowledgement below. Both are mapped in `.mailmap`, so `git shortlog -sne` shows each member's real name and IE e-mail.
